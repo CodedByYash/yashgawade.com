@@ -21,6 +21,7 @@ export function PostList({ posts }: { posts: Post[] }) {
               dateLabel={formatDate(meta.date)}
               minutes={minutes}
               cover={meta.cover}
+              art={meta.art}
               draft={meta.draft}
             >
               <TagLinks tags={meta.tags} tagClassName="border-tag-line-first" className="gap-2" />

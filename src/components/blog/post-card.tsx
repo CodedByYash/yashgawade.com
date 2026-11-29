@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, type Variants } from "motion/react";
-import { CoverArt } from "@/components/blog/cover-art";
+import { CoverArt, type ArtName } from "@/components/blog/cover-art";
 import { ease } from "@/lib/motion";
 
 const card: Variants = {
@@ -24,6 +24,7 @@ export function PostCard({
   dateLabel,
   minutes,
   cover,
+  art,
   draft,
   children,
 }: {
@@ -33,6 +34,7 @@ export function PostCard({
   dateLabel: string;
   minutes: number;
   cover?: string;
+  art?: ArtName;
   draft?: boolean;
   children?: React.ReactNode;
 }) {
@@ -43,7 +45,7 @@ export function PostCard({
       className="relative flex flex-col gap-3 border border-box-line bg-[light-dark(#fafafa,#101012)] p-4"
     >
       <div className="relative h-[200px] w-full overflow-hidden border border-dashed border-line bg-background sm:h-[250px]">
-        <CoverArt slug={slug} cover={cover} alt="" />
+        <CoverArt slug={slug} art={art} cover={cover} alt="" />
         {draft && (
           <span className="absolute left-2 top-2 border border-dashed border-tag-line-first bg-background px-2 py-0.5 font-mono text-[11px] uppercase text-foreground">
             Draft

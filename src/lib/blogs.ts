@@ -16,6 +16,8 @@ export type BlogMeta = {
   part?: number;
   /** Optional cover image (path under /public). Without one, the card shows generated dot-matrix art. */
   cover?: string;
+  /** Which generated illustration to show when there is no cover image. Chosen from the slug when omitted. */
+  art?: "prompt" | "guardrails" | "mcp" | "harness" | "reverse" | "hello";
 };
 
 export type Heading = { id: string; text: string; level: 2 | 3 };
