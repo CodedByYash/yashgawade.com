@@ -1,42 +1,32 @@
-import Link from "next/link";
+import { PostCard } from "@/components/blog/post-card";
 import { TagLinks } from "@/components/blog/post-links";
+import { Stagger } from "@/components/motion";
 import { Band } from "@/components/panel";
 import { formatDate, type Post } from "@/lib/blogs";
 
+/** Two-column grid of post cards (one column on phones). */
 export function PostList({ posts }: { posts: Post[] }) {
   return (
-    <Band edge="none" columnClassName="overflow-hidden">
+    <Band edge="none" columnClassName="p-4 sm:p-[25px]">
       {posts.length === 0 ? (
         <p className="px-4 py-12 text-center text-sm text-muted">No posts yet. Check back soon.</p>
       ) : (
-        <ul className="-mb-px">
+        <Stagger speed="slow" className="grid gap-4 sm:grid-cols-2">
           {posts.map(({ slug, meta, minutes }) => (
-            <li
+            <PostCard
               key={slug}
-              className="relative border-b border-dashed border-line px-4 py-5 transition-colors hover:bg-chip/40"
+              slug={slug}
+              title={meta.title}
+              date={meta.date}
+              dateLabel={formatDate(meta.date)}
+              minutes={minutes}
+              cover={meta.cover}
+              draft={meta.draft}
             >
-              <p className="flex flex-wrap items-center gap-x-3 font-mono text-xs text-muted">
-                <time dateTime={meta.date}>{formatDate(meta.date)}</time>
-                <span>{minutes} min read</span>
-                {meta.series && (
-                  <span>
-                    {meta.series}
-                    {meta.part ? ` · Part ${meta.part}` : ""}
-                  </span>
-                )}
-                {meta.draft && <span className="text-foreground">Draft</span>}
-              </p>
-              <h2 className="mt-1 text-lg font-semibold leading-snug">
-                {/* The ::after stretches this link over the whole row. */}
-                <Link href={`/blogs/${slug}`} className="after:absolute after:inset-0 after:content-['']">
-                  {meta.title}
-                </Link>
-              </h2>
-              <p className="mt-1 text-sm leading-6 text-muted">{meta.description}</p>
-              <TagLinks tags={meta.tags} className="mt-3" />
-            </li>
+              <TagLinks tags={meta.tags} tagClassName="border-tag-line-first" className="gap-2" />
+            </PostCard>
           ))}
-        </ul>
+        </Stagger>
       )}
     </Band>
   );

@@ -6,12 +6,20 @@ import { formatDate, tagSlug, type Post } from "@/lib/blogs";
 import { cn } from "@/lib/utils";
 
 /** Tags that link to their own page. `z-10` keeps them clickable above a stretched row link. */
-export function TagLinks({ tags, className }: { tags?: string[]; className?: string }) {
+export function TagLinks({
+  tags,
+  className,
+  tagClassName,
+}: {
+  tags?: string[];
+  className?: string;
+  tagClassName?: string;
+}) {
   if (!tags?.length) return null;
   return (
     <ul className={cn("flex flex-wrap gap-2.5", className)}>
       {tags.map((tag) => (
-        <Tag key={tag} className="relative z-10 p-0">
+        <Tag key={tag} className={cn("relative z-10 p-0", tagClassName)}>
           <Link
             href={`/blogs/tag/${tagSlug(tag)}`}
             className="px-2 py-0.5 transition-colors hover:text-foreground"

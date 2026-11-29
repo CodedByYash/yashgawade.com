@@ -62,6 +62,7 @@ export function Stagger({
   offset = 0,
   className,
   id,
+  "aria-label": ariaLabel,
   children,
 }: {
   as?: keyof typeof staggerTags;
@@ -70,6 +71,7 @@ export function Stagger({
   offset?: number;
   className?: string;
   id?: string;
+  "aria-label"?: string;
   children: React.ReactNode;
 }) {
   const reduce = useReducedMotion();
@@ -85,6 +87,7 @@ export function Stagger({
     <StaggerContext.Provider value={value}>
       <Tag
         id={id}
+        aria-label={ariaLabel}
         className={className}
         variants={variants}
         {...(reduce ? {} : { initial: "hidden", whileInView: "show", viewport })}
@@ -153,7 +156,7 @@ const revealKinds = {
   },
 } as const;
 
-const revealTags = { div: motion.div, span: motion.span, p: motion.p, h2: motion.h2, h3: motion.h3, li: motion.li };
+const revealTags = { div: motion.div, span: motion.span, p: motion.p, h1: motion.h1, h2: motion.h2, h3: motion.h3, li: motion.li };
 
 /** Plays one entrance, once, when the element scrolls into view. */
 export function Reveal({

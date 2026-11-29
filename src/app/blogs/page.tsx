@@ -1,49 +1,47 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PostList } from "@/components/blog/post-list";
+import { TopicChips } from "@/components/blog/topic-chips";
 import { Icon } from "@/components/icon";
-import { Divider } from "@/components/panel";
-import { PageHeader } from "@/components/registry/page-header";
-import { getPosts, getTags, tagSlug } from "@/lib/blogs";
+import { Reveal } from "@/components/motion";
+import { Band, Divider } from "@/components/panel";
+import { getPosts, getTags } from "@/lib/blogs";
+
+const description = "Technical insights and practical guides on AI, software engineering, and emerging technologies.";
 
 export const metadata: Metadata = {
   title: "Blogs",
-  description: "Notes on frontend, full-stack and AI, written while building.",
+  description,
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
 };
 
 export default async function BlogsPage() {
   const posts = await getPosts();
-  const tags = getTags(posts);
+  const topics = getTags(posts).map(({ tag, slug, posts: tagged }) => ({
+    label: tag.trim().replace(/\s+/g, "-"),
+    slug,
+    count: tagged.length,
+  }));
 
   return (
     <main>
-      <PageHeader
-        title="Blogs"
-        description="Notes on frontend, full-stack and AI, written while building."
-        meta={
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a
-              href="/feed.xml"
-              className="flex items-center gap-1.5 font-mono text-xs text-nav-muted transition-colors hover:text-foreground"
-            >
-              <Icon name="hugeicons:rss" size={14} />
-              RSS
-            </a>
-            {tags.length > 0 && (
-              <ul aria-label="Topics" className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
-                {tags.map(({ tag, slug, posts: tagged }) => (
-                  <li key={slug}>
-                    <Link href={`/blogs/tag/${slug}`} className="text-muted transition-colors hover:text-foreground">
-                      #{tagSlug(tag)} <span className="text-index">{tagged.length}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        }
-      />
+      <Band edge="none" columnClassName="flex flex-col items-start gap-2.5 p-4 sm:p-6">
+        <Reveal as="h1" kind="fade" className="text-[28px] font-bold leading-snug sm:text-[32px]">
+          Blogs
+        </Reveal>
+        <Reveal as="p" kind="fade" delay={0.1} className="max-w-[72ch] text-base font-medium leading-6 text-muted">
+          {description}
+        </Reveal>
+        <Reveal as="div" kind="fade" delay={0.2}>
+          <a
+            href="/feed.xml"
+            className="flex items-center gap-2 text-sm text-muted transition-colors duration-500 hover:text-foreground"
+          >
+            <Icon name="hugeicons:rss" size={20} />
+            RSS
+          </a>
+        </Reveal>
+        <TopicChips topics={topics} />
+      </Band>
       <Divider />
       <PostList posts={posts} />
     </main>

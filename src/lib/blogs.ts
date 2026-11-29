@@ -14,6 +14,8 @@ export type BlogMeta = {
   /** Posts with the same series name are linked together, ordered by `part`. */
   series?: string;
   part?: number;
+  /** Optional cover image (path under /public). Without one, the card shows generated dot-matrix art. */
+  cover?: string;
 };
 
 export type Heading = { id: string; text: string; level: 2 | 3 };
