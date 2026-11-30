@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PostList } from "@/components/blog/post-list";
 import { TopicChips } from "@/components/blog/topic-chips";
 import { Icon } from "@/components/icon";
-import { Reveal } from "@/components/motion";
+import { Reveal, Words } from "@/components/motion";
 import { Band, Divider } from "@/components/panel";
 import { getPosts, getTags } from "@/lib/blogs";
 
@@ -28,10 +28,8 @@ export default async function BlogsPage() {
         <Reveal as="h1" kind="fade" className="text-[28px] font-bold leading-snug sm:text-[32px]">
           Blogs
         </Reveal>
-        <Reveal as="p" kind="fade" delay={0.1} className="max-w-[72ch] text-base font-medium leading-6 text-muted">
-          {description}
-        </Reveal>
-        <Reveal as="div" kind="fade" delay={0.2}>
+        <Words text={description} delay={0.25} className="max-w-[72ch] text-base font-medium leading-6 text-muted" />
+        <Reveal as="div" kind="fade" delay={1.1}>
           <a
             href="/feed.xml"
             className="flex items-center gap-2 text-sm text-muted transition-colors duration-500 hover:text-foreground"

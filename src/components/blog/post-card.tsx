@@ -5,9 +5,17 @@ import { motion, type Variants } from "motion/react";
 import { CoverArt, type ArtName } from "@/components/blog/cover-art";
 import { ease } from "@/lib/motion";
 
+// The card runs its own variants (it has to: an element with a hover state does
+// not inherit "hidden" and "show" from a parent). `custom` is the column, so
+// the right-hand card follows the left one by a beat.
 const card: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease } },
+  hidden: { opacity: 0, y: 56, filter: "blur(8px)" },
+  show: (column: number) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, ease, delay: column * 0.14 },
+  }),
   hover: { y: -4, transition: { duration: 0.4, ease } },
 };
 
@@ -19,6 +27,7 @@ const card: Variants = {
  */
 export function PostCard({
   slug,
+  index,
   title,
   date,
   dateLabel,
@@ -29,6 +38,7 @@ export function PostCard({
   children,
 }: {
   slug: string;
+  index: number;
   title: string;
   date: string;
   dateLabel: string;
@@ -41,7 +51,11 @@ export function PostCard({
   return (
     <motion.li
       variants={card}
+      custom={index % 2}
+      initial="hidden"
+      whileInView="show"
       whileHover="hover"
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       className="relative flex flex-col gap-3 border border-box-line bg-[light-dark(#fafafa,#101012)] p-4"
     >
       <div className="relative h-[200px] w-full overflow-hidden border border-dashed border-line bg-background sm:h-[250px]">

@@ -515,6 +515,7 @@ function pickArt(slug: string): ArtName {
 const CELL = 10;
 
 const shine: Variants = {
+  hidden: { x: "-130%" },
   show: { x: "-130%", transition: { duration: 0 } },
   hover: { x: ["-130%", "130%"], transition: { duration: 1.1, ease } },
 };

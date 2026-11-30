@@ -1,6 +1,5 @@
 import { PostCard } from "@/components/blog/post-card";
 import { TagLinks } from "@/components/blog/post-links";
-import { Stagger } from "@/components/motion";
 import { Band } from "@/components/panel";
 import { formatDate, type Post } from "@/lib/blogs";
 
@@ -11,11 +10,12 @@ export function PostList({ posts }: { posts: Post[] }) {
       {posts.length === 0 ? (
         <p className="px-4 py-12 text-center text-sm text-muted">No posts yet. Check back soon.</p>
       ) : (
-        <Stagger speed="slow" className="grid gap-4 sm:grid-cols-2">
-          {posts.map(({ slug, meta, minutes }) => (
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {posts.map(({ slug, meta, minutes }, index) => (
             <PostCard
               key={slug}
               slug={slug}
+              index={index}
               title={meta.title}
               date={meta.date}
               dateLabel={formatDate(meta.date)}
@@ -27,7 +27,7 @@ export function PostList({ posts }: { posts: Post[] }) {
               <TagLinks tags={meta.tags} tagClassName="border-tag-line-first" className="gap-2" />
             </PostCard>
           ))}
-        </Stagger>
+        </ul>
       )}
     </Band>
   );

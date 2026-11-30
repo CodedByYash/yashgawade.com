@@ -283,6 +283,36 @@ export function Letters({ text }: { text: string }) {
   );
 }
 
+const wordVariants: Variants = {
+  hidden: { opacity: 0, y: "0.6em", filter: "blur(6px)" },
+  show: (i: number) => ({
+    opacity: 1,
+    y: "0em",
+    filter: "blur(0px)",
+    transition: { duration: 0.7, ease, delay: i * 0.06 },
+  }),
+};
+
+/** A sentence that arrives one word at a time, each rising and sharpening. */
+export function Words({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.p
+      className={className}
+      {...(reduce ? {} : { initial: "hidden", whileInView: "show", viewport })}
+    >
+      {text.split(" ").map((word, i) => (
+        <span key={i}>
+          {i > 0 && " "}
+          <motion.span className="inline-block" variants={wordVariants} custom={i + delay / 0.06}>
+            {word}
+          </motion.span>
+        </span>
+      ))}
+    </motion.p>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Glint: shine + travelling ring                                      */
 /* ------------------------------------------------------------------ */
