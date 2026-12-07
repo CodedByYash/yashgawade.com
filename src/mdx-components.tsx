@@ -2,7 +2,8 @@ import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import { CodeBlock } from "@/components/blog/code-block";
 import { CodeTabs } from "@/components/blog/code-tabs";
-import { Callout, Compare, Details, Figure, Flow, RepoCard, Terminal } from "@/components/blog/parts";
+import { Callout } from "@/components/blog/callout";
+import { Compare, Details, Figure, Flow, RepoCard, Terminal } from "@/components/blog/parts";
 import { Prompt } from "@/components/blog/prompt";
 import { PromptAnatomy } from "@/components/blog/prompt-anatomy";
 import { TraceLog } from "@/components/blog/trace-log";
@@ -36,7 +37,7 @@ const components: MDXComponents = {
       <Anchor id={id} />
     </h3>
   ),
-  p: (props) => <p className="mt-4 text-[15px] leading-7" {...props} />,
+  p: (props) => <p className="mt-4 text-[15px] leading-7 sm:text-justify sm:hyphens-auto" {...props} />,
   ul: (props) => (
     <ul className="mt-4 list-disc space-y-2 pl-6 text-[15px] leading-7 marker:text-muted" {...props} />
   ),
@@ -72,8 +73,8 @@ const components: MDXComponents = {
   figcaption: (props) => <figcaption {...props} />,
   pre: CodeBlock,
   table: (props) => (
-    <div className="mt-4 overflow-x-auto">
-      <table className="w-full border-collapse text-left text-sm" {...props} />
+    <div className="mt-5 flex justify-center overflow-x-auto">
+      <table className="border-collapse text-center text-sm" {...props} />
     </div>
   ),
   th: (props) => <th className="border-b border-line px-3 py-2 font-semibold" {...props} />,

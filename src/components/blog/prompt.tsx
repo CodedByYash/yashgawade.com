@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconSwap } from "@/components/icon-swap";
+import { PromptText } from "@/components/blog/prompt-text";
 
 /**
  * A prompt, shown as a prompt: wrapped plain text with a copy button, not a
@@ -34,7 +35,7 @@ export function Prompt({ title = "Prompt", children }: { title?: string; childre
           {state === "copied" ? "Copied" : state === "error" ? "Failed" : "Copy"}
         </button>
       </figcaption>
-      <p className="whitespace-pre-wrap px-4 py-3 text-[14px] leading-6">{children.trim()}</p>
+      <PromptText className="px-4 py-3">{children}</PromptText>
     </figure>
   );
 }

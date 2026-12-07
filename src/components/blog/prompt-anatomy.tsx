@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconSwap } from "@/components/icon-swap";
+import { PromptText } from "@/components/blog/prompt-text";
 
 type Part = {
   /** Short label, e.g. "Role", "Task", "Context". */
@@ -32,14 +33,15 @@ export function PromptAnatomy({ title = "Anatomy of a prompt", parts }: { title?
   }
 
   return (
-    <figure className="mt-4 border border-dashed border-chip-line bg-chip">
-      <figcaption className="flex items-center justify-between border-b border-dashed border-chip-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-label">
-        {title}
+    <figure className="mx-auto mt-4 max-w-[34rem] border border-dashed border-chip-line bg-chip">
+      <figcaption className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-dashed border-chip-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-label">
+        <span aria-hidden />
+        <span className="text-center">{title}</span>
         <button
           type="button"
           onClick={copy}
           aria-label="Copy prompt"
-          className="flex items-center gap-1.5 normal-case text-nav-muted transition-colors hover:text-foreground"
+          className="flex items-center gap-1.5 justify-self-end normal-case text-nav-muted transition-colors hover:text-foreground"
         >
           <IconSwap active={state === "copied"} from="hugeicons:copy-01" to="hugeicons:tick-02" size={14} />
           {state === "copied" ? "Copied" : state === "error" ? "Failed" : "Copy"}
@@ -51,19 +53,19 @@ export function PromptAnatomy({ title = "Anatomy of a prompt", parts }: { title?
           return (
             <li
               key={part.label}
-              className="border-l-2 py-1.5 pl-3 pr-2"
+              className="border-t-2 px-3 py-2 text-center"
               style={{
                 borderColor: `oklch(0.68 0.14 ${hue})`,
                 background: `oklch(0.68 0.14 ${hue} / 0.09)`,
               }}
             >
               <span
-                className="font-mono text-[11px] font-semibold uppercase tracking-wide"
+                className="block font-mono text-[11px] font-semibold uppercase tracking-wide"
                 style={{ color: `oklch(0.58 0.16 ${hue})` }}
               >
                 {part.label}
               </span>
-              <p className="mt-0.5 whitespace-pre-wrap text-[14px] leading-6">{part.text.trim()}</p>
+              <PromptText center className="mt-1">{part.text}</PromptText>
             </li>
           );
         })}

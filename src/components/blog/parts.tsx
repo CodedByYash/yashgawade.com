@@ -1,41 +1,8 @@
 import Image from "next/image";
 import { Icon } from "@/components/icon";
+import { PromptText } from "@/components/blog/prompt-text";
 import { March } from "@/components/motion";
-import type { IconName } from "@/lib/icons.generated";
 import { cn } from "@/lib/utils";
-
-const calloutKinds = {
-  note: { icon: "hugeicons:information-circle", label: "Note" },
-  tip: { icon: "hugeicons:idea-01", label: "Tip" },
-  warning: { icon: "hugeicons:alert-02", label: "Warning" },
-} as const satisfies Record<string, { icon: IconName; label: string }>;
-
-/** <Callout type="note" | "tip" | "warning" title="…"> */
-export function Callout({
-  type = "note",
-  title,
-  children,
-}: {
-  type?: keyof typeof calloutKinds;
-  title?: string;
-  children: React.ReactNode;
-}) {
-  const kind = calloutKinds[type];
-  return (
-    <aside
-      className={cn(
-        "mt-4 flex gap-3 border border-dashed bg-chip px-4 py-3",
-        type === "warning" ? "border-foreground" : "border-chip-line",
-      )}
-    >
-      <Icon name={kind.icon} size={20} className="mt-0.5 shrink-0 text-icon" />
-      <div className="min-w-0 text-[14px] leading-6 [&>p]:mt-2 [&>p:first-child]:mt-0">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wide text-label">{title ?? kind.label}</p>
-        {children}
-      </div>
-    </aside>
-  );
-}
 
 /** Command output. Lines starting with "$ " are shown as commands. */
 export function Terminal({ title = "Terminal", children }: { title?: string; children: string }) {
@@ -72,8 +39,8 @@ export function Terminal({ title = "Terminal", children }: { title?: string; chi
  */
 export function Flow({ steps, loop, caption }: { steps: string[]; loop?: string; caption?: string }) {
   return (
-    <figure className="mt-4">
-      <ol className="flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+    <figure className="mt-5 text-center">
+      <ol className="flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
         {steps.map((step, i) => (
           <li key={step} className="flex flex-col items-center gap-2 sm:flex-row">
             <span className="w-full border border-dashed border-chip-line bg-chip px-3 py-2 text-center font-mono text-xs sm:w-auto">
@@ -91,7 +58,7 @@ export function Flow({ steps, loop, caption }: { steps: string[]; loop?: string;
         ))}
       </ol>
       {loop && (
-        <p className="mt-2 flex items-center gap-1.5 font-mono text-xs text-muted">
+        <p className="mt-2 flex items-center justify-center gap-1.5 font-mono text-xs text-muted">
           <Icon name="hugeicons:repeat" size={14} aria-hidden />
           {loop}
         </p>
@@ -115,14 +82,14 @@ export function Compare({
 }) {
   const column = (label: string, text: string, strong?: boolean) => (
     <figure className={cn("border border-dashed bg-chip", strong ? "border-foreground" : "border-chip-line")}>
-      <figcaption className="border-b border-dashed border-chip-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-label">
+      <figcaption className="border-b border-dashed border-chip-line px-3 py-1.5 text-center font-mono text-[11px] uppercase tracking-wide text-label">
         {label}
       </figcaption>
-      <p className="whitespace-pre-wrap px-4 py-3 text-[14px] leading-6">{text.trim()}</p>
+      <PromptText center className="px-4 py-3">{text}</PromptText>
     </figure>
   );
   return (
-    <div className="mt-4 grid gap-3 md:grid-cols-2">
+    <div className="mx-auto mt-5 grid gap-3 md:grid-cols-2">
       {column(beforeLabel, before)}
       {column(afterLabel, after, true)}
     </div>
@@ -210,7 +177,7 @@ export function Figure({
     />
   );
   return (
-    <figure className="mt-6">
+    <figure className="mx-auto mt-6 text-center">
       {src ? (
         <div className="border border-dashed border-chip-line bg-chip p-2">
           {srcDark ? (
@@ -232,7 +199,7 @@ export function Figure({
           <span className="text-sm font-medium">{title}</span>
         </div>
       )}
-      <figcaption className="mt-2 text-xs leading-5 text-muted">
+      <figcaption className="mx-auto mt-2.5 max-w-[52ch] text-center text-xs leading-5 text-muted">
         <span className="font-mono text-label">Figure {n}.</span> {caption ?? title}
       </figcaption>
     </figure>

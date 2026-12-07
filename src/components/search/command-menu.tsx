@@ -328,7 +328,7 @@ export default function CommandMenu({
             />
           }
         />
-        <Dialog.Viewport className="fixed inset-0 z-[71] flex items-start justify-center overflow-hidden px-4 pb-4 pt-[min(12vh,6rem)] max-sm:pt-4">
+        <Dialog.Viewport data-lenis-prevent className="fixed inset-0 z-[71] flex items-start justify-center overflow-hidden px-4 pb-4 pt-[min(12vh,6rem)] max-sm:pt-4">
           <Dialog.Popup
             aria-label="Search"
             onKeyDown={trapTab}

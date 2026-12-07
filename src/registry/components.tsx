@@ -1,5 +1,6 @@
 import { CodeTabs } from "@/components/blog/code-tabs";
-import { Callout, Compare, Details, Flow, RepoCard, Terminal } from "@/components/blog/parts";
+import { Callout } from "@/components/blog/callout";
+import { Compare, Details, Flow, RepoCard, Terminal } from "@/components/blog/parts";
 import { Prompt } from "@/components/blog/prompt";
 import { PromptAnatomy } from "@/components/blog/prompt-anatomy";
 import { TraceLog } from "@/components/blog/trace-log";
