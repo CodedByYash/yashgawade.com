@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PostBanner } from "@/components/blog/post-banner";
 import { ReadingProgress } from "@/components/blog/reading-progress";
 import { PostNav, SeriesList, TagLinks } from "@/components/blog/post-links";
 import { Toc } from "@/components/blog/toc";
@@ -79,17 +80,21 @@ export default async function BlogPostPage({ params }: Props) {
               {formatDate(meta.date)}
             </time>
             <span className="font-mono text-xs text-muted">{minutes} min read</span>
-            {meta.series && (
-              <span className="font-mono text-xs text-muted">
-                {meta.series}
-                {meta.part ? ` · Part ${meta.part}${parts.length > 1 ? ` of ${parts.length}` : ""}` : ""}
-              </span>
-            )}
             {meta.draft && <span className="font-mono text-xs text-foreground">Draft</span>}
             <TagLinks tags={meta.tags} />
           </div>
         }
       />
+      <Band edge="none" columnClassName="px-4 pb-8">
+        <PostBanner
+          slug={slug}
+          title={meta.title}
+          art={meta.art}
+          cover={meta.cover}
+          series={meta.series}
+          parts={parts.map((p, i) => ({ slug: p.slug, title: p.meta.title, part: p.meta.part ?? i + 1 }))}
+        />
+      </Band>
       <Divider />
       <Band edge="none" columnClassName="relative px-4 py-8 sm:px-8">
         <Toc headings={headings} />
