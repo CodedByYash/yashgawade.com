@@ -1,4 +1,5 @@
 import { ContactDetails } from "@/components/blocks/contact-details";
+import { DepartureBoard } from "@/components/blocks/departure-board";
 import { EducationSection } from "@/components/blocks/education-section";
 import { ExperienceSection } from "@/components/blocks/experience-section";
 import { Intro } from "@/components/blocks/intro";
@@ -62,6 +63,13 @@ export const blockItems: RegistryItem[] = [
     description: "Collapsible project rows; the first opens by default.",
     files: ["src/components/blocks/projects-section.tsx", "src/components/project-row.tsx", "src/data/projects.ts"],
     preview: <ProjectsSection />,
+  },
+  {
+    slug: "departure-board",
+    name: "Dot-matrix departure board",
+    description: "Split-flap style board drawn as lit dots: rows scramble and settle on the next set of departures.",
+    files: ["src/components/blocks/departure-board.tsx"],
+    preview: <DepartureBoard />,
   },
   {
     slug: "footer",
