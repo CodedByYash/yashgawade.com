@@ -85,7 +85,7 @@ export function Compare({
       <figcaption className="border-b border-dashed border-chip-line px-3 py-1.5 text-center font-mono text-[11px] uppercase tracking-wide text-label">
         {label}
       </figcaption>
-      <PromptText center className="px-4 py-3">{text}</PromptText>
+      <PromptText className="px-4 py-3">{text}</PromptText>
     </figure>
   );
   return (

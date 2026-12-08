@@ -74,7 +74,7 @@ const components: MDXComponents = {
   pre: CodeBlock,
   table: (props) => (
     <div className="mt-5 flex justify-center overflow-x-auto">
-      <table className="border-collapse text-center text-sm" {...props} />
+      <table className="border-collapse text-left text-sm" {...props} />
     </div>
   ),
   th: (props) => <th className="border-b border-line px-3 py-2 font-semibold" {...props} />,

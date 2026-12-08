@@ -53,19 +53,19 @@ export function PromptAnatomy({ title = "Anatomy of a prompt", parts }: { title?
           return (
             <li
               key={part.label}
-              className="border-t-2 px-3 py-2 text-center"
+              className="border-l-2 py-1.5 pl-3 pr-2"
               style={{
                 borderColor: `oklch(0.68 0.14 ${hue})`,
                 background: `oklch(0.68 0.14 ${hue} / 0.09)`,
               }}
             >
               <span
-                className="block font-mono text-[11px] font-semibold uppercase tracking-wide"
+                className="font-mono text-[11px] font-semibold uppercase tracking-wide"
                 style={{ color: `oklch(0.58 0.16 ${hue})` }}
               >
                 {part.label}
               </span>
-              <PromptText center className="mt-1">{part.text}</PromptText>
+              <PromptText className="mt-0.5">{part.text}</PromptText>
             </li>
           );
         })}
