@@ -2,6 +2,7 @@ import { ContactDetails } from "@/components/blocks/contact-details";
 import { DepartureBoard } from "@/components/blocks/departure-board";
 import { EducationSection } from "@/components/blocks/education-section";
 import { ExperienceSection } from "@/components/blocks/experience-section";
+import { LogoCloud } from "@/components/blocks/logo-cloud";
 import { Intro } from "@/components/blocks/intro";
 import { ProfileHeader } from "@/components/blocks/profile-header";
 import { ProjectsSection } from "@/components/blocks/projects-section";
@@ -70,6 +71,13 @@ export const blockItems: RegistryItem[] = [
     description: "Split-flap style board drawn as lit dots: rows scramble and settle on the next set of departures.",
     files: ["src/components/blocks/departure-board.tsx"],
     preview: <DepartureBoard />,
+  },
+  {
+    slug: "logo-cloud",
+    name: "Logo cloud",
+    description: "Stack logos in two rows drifting in opposite directions with faded edges; every logo links to its site.",
+    files: ["src/components/blocks/logo-cloud.tsx", "src/data/stack.ts"],
+    preview: <LogoCloud />,
   },
   {
     slug: "footer",
