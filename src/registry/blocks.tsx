@@ -3,6 +3,7 @@ import { DepartureBoard } from "@/components/blocks/departure-board";
 import { EducationSection } from "@/components/blocks/education-section";
 import { ExperienceSection } from "@/components/blocks/experience-section";
 import { LogoCloud } from "@/components/blocks/logo-cloud";
+import { TempleGather, TempleMorph, TempleReveal } from "@/components/blocks/temple-dots";
 import { Intro } from "@/components/blocks/intro";
 import { ProfileHeader } from "@/components/blocks/profile-header";
 import { ProjectsSection } from "@/components/blocks/projects-section";
@@ -78,6 +79,27 @@ export const blockItems: RegistryItem[] = [
     description: "Stack logos in two rows drifting in opposite directions with faded edges; every logo links to its site.",
     files: ["src/components/blocks/logo-cloud.tsx", "src/data/stack.ts"],
     preview: <LogoCloud />,
+  },
+  {
+    slug: "temple-reveal",
+    name: "Temple landscape: reveal",
+    description: "A monochrome dot-matrix temple scanned in from the top down behind a bright line.",
+    files: ["src/components/blocks/temple-dots.tsx", "src/components/blocks/temple-scenes.ts"],
+    preview: <TempleReveal />,
+  },
+  {
+    slug: "temple-gather",
+    name: "Temple landscape: gather",
+    description: "Loose pixels drift together and form the temple.",
+    files: ["src/components/blocks/temple-dots.tsx", "src/components/blocks/temple-scenes.ts"],
+    preview: <TempleGather />,
+  },
+  {
+    slug: "temple-morph",
+    name: "Temple landscape: rearrange",
+    description: "The same pixels rearrange from one temple to the next, with a short note on each.",
+    files: ["src/components/blocks/temple-dots.tsx", "src/components/blocks/temple-scenes.ts"],
+    preview: <TempleMorph />,
   },
   {
     slug: "footer",
