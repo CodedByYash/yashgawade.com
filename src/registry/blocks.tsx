@@ -2,7 +2,7 @@ import { ContactDetails } from "@/components/blocks/contact-details";
 import { DepartureBoard } from "@/components/blocks/departure-board";
 import { EducationSection } from "@/components/blocks/education-section";
 import { ExperienceSection } from "@/components/blocks/experience-section";
-import { LogoCloud } from "@/components/blocks/logo-cloud";
+import { LogoCloud, LogoFlip, LogoMarquee, LogoReveal, LogoSwap } from "@/components/blocks/logo-cloud";
 import { TempleGather, TempleMorph, TempleReveal } from "@/components/blocks/temple-dots";
 import { Intro } from "@/components/blocks/intro";
 import { ProfileHeader } from "@/components/blocks/profile-header";
@@ -76,9 +76,37 @@ export const blockItems: RegistryItem[] = [
   {
     slug: "logo-cloud",
     name: "Logo cloud",
-    description: "Stack logos in two rows drifting in opposite directions with faded edges; every logo links to its site.",
+    description: "Stack logos in two rows drifting in opposite directions with faded edges. Hover or focus eases them to a stop.",
     files: ["src/components/blocks/logo-cloud.tsx", "src/data/stack.ts"],
     preview: <LogoCloud />,
+  },
+  {
+    slug: "logo-marquee",
+    name: "Logo marquee",
+    description: "One row of stack logos drifting sideways; eases to a stop on hover and resumes when the pointer leaves.",
+    files: ["src/components/blocks/logo-cloud.tsx", "src/data/stack.ts"],
+    preview: <LogoMarquee />,
+  },
+  {
+    slug: "logo-reveal",
+    name: "Logo reveal",
+    description: "Logos rise into place from below, left to right, 0.1s after the previous one.",
+    files: ["src/components/blocks/logo-cloud.tsx", "src/data/stack.ts"],
+    preview: <LogoReveal />,
+  },
+  {
+    slug: "logo-swap",
+    name: "Logo swap",
+    description: "Slots swap their logo left to right, the old one sliding out as the next slides in.",
+    files: ["src/components/blocks/logo-cloud.tsx", "src/data/stack.ts"],
+    preview: <LogoSwap />,
+  },
+  {
+    slug: "logo-flip",
+    name: "Logo flip",
+    description: "Slots flip to the next logo through a blur, rippling from left to right.",
+    files: ["src/components/blocks/logo-cloud.tsx", "src/data/stack.ts"],
+    preview: <LogoFlip />,
   },
   {
     slug: "temple-reveal",
