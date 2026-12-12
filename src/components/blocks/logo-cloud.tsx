@@ -58,7 +58,7 @@ function Track({ list, reverse, seconds }: { list: StackItem[]; reverse?: boolea
 
   return (
     <div
-      className={`flex overflow-hidden ${mask}`}
+      className={`flex overflow-hidden py-3 ${mask}`}
       onPointerEnter={() => speed.set(0)}
       onPointerLeave={() => speed.set(1)}
       onFocusCapture={() => speed.set(0)}
@@ -106,7 +106,7 @@ export function LogoReveal() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-        className="flex flex-nowrap items-center justify-start gap-3 overflow-x-auto pb-2 sm:justify-center sm:overflow-visible"
+        className="flex flex-nowrap items-center justify-start gap-3 overflow-x-auto pb-2 pt-3 sm:justify-center sm:overflow-visible"
       >
         {FEATURED.map((item, i) => (
           <motion.li
@@ -166,7 +166,7 @@ function Slots({ kind }: { kind: "swap" | "flip" }) {
       {offsets.map((offset, slot) => {
         const item = items[offset % items.length];
         return (
-          <div key={slot} className="relative h-[72px] overflow-hidden" style={kind === "flip" ? { overflow: "visible" } : undefined}>
+          <div key={slot} className="relative mt-3 h-[72px] overflow-hidden" style={kind === "flip" ? { overflow: "visible" } : undefined}>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={item.name}
@@ -196,3 +196,25 @@ function Slots({ kind }: { kind: "swap" | "flip" }) {
 
 export const LogoSwap = () => <Slots kind="swap" />;
 export const LogoFlip = () => <Slots kind="flip" />;
+
+const VARIANTS = [
+  { label: "Two-row cloud", node: <LogoCloud /> },
+  { label: "Single-row marquee", node: <LogoMarquee /> },
+  { label: "Reveal, bottom to top", node: <LogoReveal /> },
+  { label: "Swap, left to right", node: <LogoSwap /> },
+  { label: "Flip with blur", node: <LogoFlip /> },
+];
+
+/** Every logo cloud version on one page, each under a small label. */
+export function LogoCloudShowcase() {
+  return (
+    <div className="flex w-full flex-col gap-8">
+      {VARIANTS.map((v) => (
+        <section key={v.label}>
+          <p className="mb-1 font-mono text-xs text-muted">{v.label}</p>
+          {v.node}
+        </section>
+      ))}
+    </div>
+  );
+}
