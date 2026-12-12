@@ -3,7 +3,7 @@ import { DepartureBoard } from "@/components/blocks/departure-board";
 import { EducationSection } from "@/components/blocks/education-section";
 import { ExperienceSection } from "@/components/blocks/experience-section";
 import { LogoCloud, LogoFlip, LogoMarquee, LogoReveal, LogoSwap } from "@/components/blocks/logo-cloud";
-import { TempleGather, TempleMorph, TempleReveal } from "@/components/blocks/temple-dots";
+import { TempleLandscape } from "@/components/blocks/temple-landscape";
 import { Intro } from "@/components/blocks/intro";
 import { ProfileHeader } from "@/components/blocks/profile-header";
 import { ProjectsSection } from "@/components/blocks/projects-section";
@@ -109,25 +109,18 @@ export const blockItems: RegistryItem[] = [
     preview: <LogoFlip />,
   },
   {
-    slug: "temple-reveal",
-    name: "Temple landscape: reveal",
-    description: "A monochrome dot-matrix temple scanned in from the top down behind a bright line.",
-    files: ["src/components/blocks/temple-dots.tsx", "src/components/blocks/temple-scenes.ts"],
-    preview: <TempleReveal />,
+    slug: "temple-landscape-ink",
+    name: "Temple landscape: ink",
+    description: "An engraving-style landscape in one indigo ink: a wooded hill with a pagoda, an arched wooden bridge, boats, flying birds and falling petals.",
+    files: ["src/components/blocks/temple-landscape.tsx"],
+    preview: <TempleLandscape palette="ink" />,
   },
   {
-    slug: "temple-gather",
-    name: "Temple landscape: gather",
-    description: "Loose pixels drift together and form the temple.",
-    files: ["src/components/blocks/temple-dots.tsx", "src/components/blocks/temple-scenes.ts"],
-    preview: <TempleGather />,
-  },
-  {
-    slug: "temple-morph",
-    name: "Temple landscape: rearrange",
-    description: "The same pixels rearrange from one temple to the next, with a short note on each.",
-    files: ["src/components/blocks/temple-dots.tsx", "src/components/blocks/temple-scenes.ts"],
-    preview: <TempleMorph />,
+    slug: "temple-landscape-color",
+    name: "Temple landscape: colour",
+    description: "The same landscape in woodblock colours: green forest, vermilion torii, pink blossom and a blue river.",
+    files: ["src/components/blocks/temple-landscape.tsx"],
+    preview: <TempleLandscape palette="color" />,
   },
   {
     slug: "footer",
